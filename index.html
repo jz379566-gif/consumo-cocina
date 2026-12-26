@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Consumo de cocina</title>
-<meta name="description" content="Registro diario de insumos y proteínas de la cocina por menú vegano, vegetariano y normal.">
+<meta name="description" content="Registro diario de insumos de la cocina por menú: vegano, vegetariano, normal, sopas, consomés y cremas.">
 <meta name="theme-color" content="#1f2427">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131615);--ink:light-dark(#1b1f1d,#eceeea);--muted:light-dark(#59615c,#a4aca7);--line:light-dark(#e1e4e0,#2c312e);--soft:light-dark(#f3f4f1,#1c201e);--band:light-dark(#1f2427,#0b0d0e);--acc:#d9412b;--acc-ink:#fff;--veg:light-dark(#2f8a3e,#5cc16b);--vgt:light-dark(#b07c00,#f0b92a);--nor:light-dark(#a3352a,#ef7466)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131615);--ink:light-dark(#1b1f1d,#eceeea);--muted:light-dark(#59615c,#a4aca7);--line:light-dark(#e1e4e0,#2c312e);--soft:light-dark(#f3f4f1,#1c201e);--band:light-dark(#1f2427,#0b0d0e);--acc:#d9412b;--acc-ink:#fff;--veg:light-dark(#2f8a3e,#5cc16b);--vgt:light-dark(#b07c00,#f0b92a);--nor:light-dark(#a3352a,#ef7466);--sop:light-dark(#2a6fb0,#6aa8e8)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3,h4{line-height:1.1;margin:0;font-weight:800}
@@ -24,7 +24,7 @@ button,input,select{font:inherit;color:inherit}
 pre,.scroll{overflow-x:auto}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.stack tr.grp td{padding-inline-start:0}}
+@media(max-width:600px){table{font-size:13px}}
 
 .top{background:var(--band);color:#f4f5f2;padding:22px 0 0}
 .r1{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-start;justify-content:space-between}
@@ -39,34 +39,35 @@ pre,.scroll{overflow-x:auto}
 .hk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:#ffffff1f;margin:22px 0 0;border-radius:14px;overflow:hidden}
 .hk>div{background:var(--band);padding:14px 16px;border-top:5px solid var(--c,#fff)}
 .hk .l{font-size:14px;color:#c4cac6}
-.hk .n{font-size:clamp(32px,5vw,44px);font-weight:800;line-height:1.05}
+.hk .n{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.05}
 .hk .t{font-size:14px;color:#dfe3df}
-@media(max-width:600px){.hk{grid-template-columns:repeat(3,minmax(0,1fr))}.hk>div:first-child{grid-column:1/-1}.hk>div{padding:10px 12px}.hk>div:not(:first-child) .n{font-size:28px}.hk>div:not(:first-child) .t{font-size:13px}}
+@media(max-width:600px){.hk{grid-template-columns:repeat(2,minmax(0,1fr))}.hk>div:first-child{grid-column:1/-1}.hk .n{font-size:28px}.hk .t{font-size:13px}}
 .tabs{display:flex;gap:4px;margin-top:20px}
 .tabs button{flex:1 1 0;max-width:220px;min-height:48px;border:0;border-radius:12px 12px 0 0;background:transparent;color:#c4cac6;font-weight:600;font-size:17px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 
 main{padding:22px 0 60px}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;align-items:start}
-.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);min-width:0}
 .card h2{font-size:24px;margin-bottom:14px}
 .card h3{font-size:19px;margin-bottom:12px}
 fieldset{border:0;margin:0 0 14px;padding:0}
 legend,.f>span,.f{font-weight:600;font-size:15px}
 .f{display:block;margin-bottom:14px}
 .f input,.f select{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:16px;font-weight:400}
-.dies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
-.die,.uni{position:relative}
-.die input,.uni input{position:absolute;opacity:0;inset:0;margin:0}
+.dies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+@media(max-width:600px){.dies{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.die{position:relative}
+.die input{position:absolute;opacity:0;inset:0;margin:0}
 .die span{display:flex;align-items:center;justify-content:center;min-height:56px;padding:6px;border:2px solid var(--line);border-radius:12px;font-weight:800;text-align:center;cursor:pointer;font-size:15px}
 .die input:checked+span{background:var(--c);border-color:var(--c);color:#fff}
-.die input:focus-visible+span,.uni input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
-.cant{display:grid;grid-template-columns:minmax(90px,1fr) auto;gap:8px;margin-top:6px;align-items:stretch}
-.cant input{margin:0;font-size:22px;font-weight:800}
-.unis{display:flex;flex-wrap:wrap;gap:4px}
-.uni span{display:flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:0 8px;border:1px solid var(--line);border-radius:10px;font-weight:600;cursor:pointer;background:var(--soft)}
-.uni input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.die input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
 .dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0 12px}
+.filas{display:grid;gap:8px;margin:6px 0 10px}
+.fila{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.8fr) auto;gap:6px;align-items:center;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.fila input,.fila select{width:100%;min-height:46px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:16px;font-weight:400}
+.fila .x{min-height:46px;min-width:46px;border:1px solid var(--line);border-radius:10px;background:transparent;cursor:pointer;font-weight:700}
+@media(max-width:600px){.fila{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.fila .r-ins,.fila .r-tipo{grid-column:1/-1}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:17px;cursor:pointer;text-decoration:none}
 .btn.sec{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .btn:disabled{opacity:.55;cursor:default}
@@ -74,17 +75,19 @@ legend,.f>span,.f{font-weight:600;font-size:15px}
 .error{color:var(--acc);font-weight:600;margin:0 0 10px}
 .error:empty{display:none}
 .nota{color:var(--muted);font-size:14px;margin:10px 0 0}
-.tots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .tot{border-inline-start:5px solid var(--c);background:var(--soft);border-radius:8px;padding:6px 10px;font-size:14px}
 .tot b{display:block;font-size:15px}
+.lote{border:1px solid var(--line);border-inline-start:6px solid var(--c);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.lh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:flex-start;margin-bottom:4px}
+.lh b{font-size:17px}
 .lista{list-style:none;margin:0;padding:0}
-.it{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
-.it:first-child{border-top:0}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:7px}
-.it-t b{display:block;font-size:17px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.it-t b{display:block;font-size:16px}
 .m{display:block;color:var(--muted);font-size:14px}
-.q{font-weight:800;font-size:18px;white-space:nowrap}
-.ac{grid-column:2/-1;display:flex;gap:6px}
+.q{font-weight:800;font-size:17px;white-space:nowrap}
+.tl{font-size:14px;color:var(--muted);margin:8px 0 0}
+.ac{display:flex;gap:6px;flex-wrap:wrap}
 .mini{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:transparent;font-size:14px;font-weight:600;cursor:pointer}
 .vacio{color:var(--muted);padding:18px 0;margin:0}
 
@@ -93,17 +96,18 @@ legend,.f>span,.f{font-weight:600;font-size:15px}
 .rg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:0 12px}
 .fr .f{margin-bottom:4px}
+@media(max-width:600px){.fr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rtit{font-size:clamp(26px,4vw,36px);margin:26px 0 14px}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:18px}
 .kp>div{border-radius:14px;padding:14px 16px;background:var(--soft);border-top:6px solid var(--c)}
 .kp .l{font-weight:600}
-.kp .n{font-size:38px;font-weight:800;line-height:1.05}
+.kp .n{font-size:34px;font-weight:800;line-height:1.05}
 .kp .t{color:var(--muted);font-size:15px}
-@media(max-width:600px){.kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kp>div{padding:10px 12px}.kp .n{font-size:28px}.kp .t{font-size:13px}.fr{grid-template-columns:repeat(2,minmax(0,1fr))}.fr .f:last-child{grid-column:1/-1}}
+@media(max-width:600px){.kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kp>div{padding:10px 12px}.kp .n{font-size:26px}.kp .t{font-size:13px}}
 .bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:15px}
 .bar i{display:block;height:14px;border-radius:7px;background:var(--acc)}
 .bar b{white-space:nowrap}
-.resumen{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px;font:14px/1.5 Archivo,system-ui,sans-serif;max-height:260px;overflow:auto;margin:12px 0 0}
+.resumen{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:12px;font:14px/1.5 Archivo,system-ui,sans-serif;max-height:300px;overflow:auto;margin:12px 0 0}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:end;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:start;white-space:normal}
@@ -111,7 +115,8 @@ th{font-size:14px;color:var(--muted);font-weight:600}
 tr.grp td{background:var(--soft);font-weight:800;text-align:start;white-space:normal}
 tr.grp span{font-weight:400;color:var(--muted);margin-inline-start:8px}
 td.tt{font-weight:800}
-.dia h4{font-size:17px;margin:18px 0 4px}.dia h4::first-letter{text-transform:uppercase}
+.dia h4{font-size:17px;margin:18px 0 8px}
+.dia h4::first-letter{text-transform:uppercase}
 .sp{margin-top:18px}
 
 .portada{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--band);padding:24px 16px}
@@ -125,27 +130,24 @@ td.tt{font-weight:800}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:11}
 .toast.on{opacity:1}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<!-- ====== Pantalla de entrada ====== -->
 <section id="p-login" class="portada" hidden>
   <div style="width:100%;max-width:420px">
     <h1 class="nombre-app">Consumo de cocina</h1>
-    <p class="sub">Registro diario de insumos y proteínas por menú vegano, vegetariano y normal.</p>
+    <p class="sub">Registro diario de insumos por menú: vegano, vegetariano, normal, sopas, consomés y cremas.</p>
     <form id="login" class="card" novalidate>
       <h2>Entrar</h2>
       <label class="f">Correo<input type="email" id="l-email" autocomplete="username" inputmode="email" required></label>
       <label class="f">Contraseña<input type="password" id="l-pass" autocomplete="current-password" required></label>
       <p id="l-error" class="error" role="alert"></p>
       <button type="submit" class="btn" id="l-btn" style="width:100%">Entrar</button>
-      <p class="nota">La sesión queda abierta en este teléfono o computador. Si no tienes cuenta, pídesela al administrador de la cocina.</p>
+      <p class="nota">Si no tienes cuenta, pídesela al administrador de la cocina.</p>
     </form>
   </div>
 </section>
 
-<!-- ====== Mensajes: falta configurar / cuenta pendiente ====== -->
 <section id="p-aviso" class="portada" hidden>
   <div class="card">
     <h2 id="a-titulo"></h2>
@@ -154,14 +156,13 @@ td.tt{font-weight:800}
   </div>
 </section>
 
-<!-- ====== App ====== -->
 <div id="p-app" hidden>
 <header class="top">
   <div class="wrap">
     <div class="r1">
       <div>
         <h1 class="nombre-app">Consumo de cocina</h1>
-        <p class="sub">Lo que se usa cada día, en kilos, gramos, litros o unidades, separado por menú vegano, vegetariano y normal.</p>
+        <p class="sub">Lo que se usa cada día, por menú, con las personas que se cocinaron.</p>
       </div>
       <div class="yo">
         <span id="estado" class="estado">Conectando…</span>
@@ -181,42 +182,30 @@ td.tt{font-weight:800}
 <section id="v-registrar" class="wrap">
   <div class="g2">
     <form id="form" class="card" novalidate>
-      <h2 id="form-titulo">Nuevo registro</h2>
+      <h2 id="form-titulo">Nuevo registro del día</h2>
       <fieldset>
-        <legend>¿Para qué menú se usó?</legend>
+        <legend>¿Para qué menú se cocinó?</legend>
         <div class="dies">
-          <label class="die" style="--c:var(--veg)"><input type="radio" name="dieta" id="d-vegano" value="vegano"><span>Vegano</span></label>
-          <label class="die" style="--c:var(--vgt)"><input type="radio" name="dieta" id="d-vegetariano" value="vegetariano"><span>Vegetariano</span></label>
-          <label class="die" style="--c:var(--nor)"><input type="radio" name="dieta" id="d-normal" value="normal"><span>Normal</span></label>
+          <label class="die" style="--c:var(--veg)"><input type="radio" name="dieta" value="vegano"><span>Vegano</span></label>
+          <label class="die" style="--c:var(--vgt)"><input type="radio" name="dieta" value="vegetariano"><span>Vegetariano</span></label>
+          <label class="die" style="--c:var(--nor)"><input type="radio" name="dieta" value="normal"><span>Normal</span></label>
+          <label class="die" style="--c:var(--sop)"><input type="radio" name="dieta" value="sopas_cremas"><span>Sopas, consomés y cremas</span></label>
         </div>
       </fieldset>
-      <label class="f">Insumo o proteína
-        <input id="f-insumo" list="lista-insumos" autocomplete="off" placeholder="Escribe o elige: pollo, tofu, arroz…">
-      </label>
-      <datalist id="lista-insumos"></datalist>
-      <label class="f">Tipo de insumo
-        <select id="f-tipo"></select>
-      </label>
-      <div class="f">
-        <span>Cantidad usada</span>
-        <div class="cant">
-          <input id="f-cant" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Cantidad usada">
-          <div class="unis" role="radiogroup" aria-label="Unidad">
-            <label class="uni"><input type="radio" name="unidad" id="u-kg" value="kg"><span>kg</span></label>
-            <label class="uni"><input type="radio" name="unidad" id="u-g" value="g"><span>g</span></label>
-            <label class="uni"><input type="radio" name="unidad" id="u-un" value="un"><span>un</span></label>
-            <label class="uni"><input type="radio" name="unidad" id="u-L" value="L"><span>L</span></label>
-            <label class="uni"><input type="radio" name="unidad" id="u-ml" value="ml"><span>ml</span></label>
-          </div>
-        </div>
-      </div>
       <div class="dos">
         <label class="f">Fecha<input type="date" id="f-fecha"></label>
-        <label class="f">Responsable<input id="f-resp" autocomplete="name" placeholder="Tu nombre"></label>
+        <label class="f">Personas cocinadas<input type="number" inputmode="numeric" min="1" max="5000" id="f-personas" placeholder="Ej: 40"></label>
       </div>
-      <label class="f">Nota (opcional)
-        <input id="f-nota" autocomplete="off" placeholder="Ej: almuerzo, merma, evento">
-      </label>
+      <div class="dos">
+        <label class="f">Responsable<input id="f-resp" autocomplete="name" placeholder="Tu nombre"></label>
+        <label class="f">Nota (opcional)<input id="f-nota" autocomplete="off" placeholder="Ej: almuerzo, evento"></label>
+      </div>
+      <div class="f">
+        <span>Insumos usados</span>
+        <p class="nota" style="margin:4px 0 8px">Escribe el insumo, elige el tipo, la cantidad y la unidad. Puedes agregar todos los que uses.</p>
+        <div id="filas" class="filas"></div>
+        <button type="button" class="mini" id="b-fila">+ Agregar insumo</button>
+      </div>
       <p id="f-error" class="error" role="alert"></p>
       <div class="acc">
         <button type="submit" class="btn" id="f-guardar">Guardar registro</button>
@@ -227,7 +216,7 @@ td.tt{font-weight:800}
     <div class="card">
       <h2 id="dia-titulo">Registrado hoy</h2>
       <div id="dia-tot" class="tots"></div>
-      <ul id="dia-lista" class="lista"></ul>
+      <div id="dia-lista"></div>
     </div>
   </div>
 </section>
@@ -245,10 +234,10 @@ td.tt{font-weight:800}
       <label class="f">Desde<input type="date" id="r-desde"></label>
       <label class="f">Hasta<input type="date" id="r-hasta"></label>
       <label class="f">Menú
-        <select id="r-dieta"><option value="">Todos</option><option value="vegano">Vegano</option><option value="vegetariano">Vegetariano</option><option value="normal">Normal</option></select>
+        <select id="r-dieta"><option value="">Todos</option><option value="vegano">Vegano</option><option value="vegetariano">Vegetariano</option><option value="normal">Normal</option><option value="sopas_cremas">Sopas, consomés y cremas</option></select>
       </label>
       <label class="f">Tipo<select id="r-tipo"></select></label>
-      <label class="f">Buscar insumo<input id="r-buscar" type="search" autocomplete="off" placeholder="Ej: pollo"></label>
+      <label class="f">Buscar insumo<input id="r-buscar" type="search" autocomplete="off" placeholder="Ej: porotos"></label>
     </div>
   </div>
 
@@ -275,14 +264,14 @@ td.tt{font-weight:800}
     <h3>Consumo por insumo y menú</h3>
     <div class="scroll">
       <table id="r-tabla" class="stack">
-        <thead><tr><th>Insumo</th><th>Vegano</th><th>Vegetariano</th><th>Normal</th><th>Total</th></tr></thead>
+        <thead><tr><th>Insumo</th><th>Vegano</th><th>Vegetariano</th><th>Normal</th><th>Sopas y cremas</th><th>Total</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
   </div>
 
   <div class="card sp">
-    <h3>Detalle de cada registro</h3>
+    <h3>Detalle por día y menú</h3>
     <div id="detalle"></div>
   </div>
 </section>
@@ -301,6 +290,8 @@ td.tt{font-weight:800}
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<datalist id="lista-insumos"></datalist>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
@@ -308,14 +299,36 @@ td.tt{font-weight:800}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const CFG=window.COCINA_CONFIG||{};
-const DIE={vegano:"Vegano",vegetariano:"Vegetariano",normal:"Normal"};
+const DIE={vegano:"Vegano",vegetariano:"Vegetariano",normal:"Normal",sopas_cremas:"Sopas, consomés y cremas"};
 const DK=Object.keys(DIE);
-const COL={vegano:"var(--veg)",vegetariano:"var(--vgt)",normal:"var(--nor)"};
-const TIPOS=["Proteína","Verdura y fruta","Legumbre y grano","Lácteo y huevo","Abarrote seco","Aceite y condimento","Pan y masa","Bebida","Otro"];
-const BASE={"Pechuga de pollo":"Proteína","Trutro de pollo":"Proteína","Carne de vacuno":"Proteína","Carne molida":"Proteína","Cerdo":"Proteína","Pescado":"Proteína","Salmón":"Proteína","Mariscos":"Proteína","Tofu":"Proteína","Seitán":"Proteína","Soya texturizada":"Proteína","Tempeh":"Proteína","Huevo":"Lácteo y huevo","Queso":"Lácteo y huevo","Leche":"Lácteo y huevo","Crema":"Lácteo y huevo","Mantequilla":"Lácteo y huevo","Leche vegetal":"Bebida","Garbanzos":"Legumbre y grano","Lentejas":"Legumbre y grano","Porotos":"Legumbre y grano","Arroz":"Legumbre y grano","Quínoa":"Legumbre y grano","Fideos":"Abarrote seco","Harina":"Abarrote seco","Azúcar":"Abarrote seco","Sal":"Aceite y condimento","Aceite":"Aceite y condimento","Aceite de oliva":"Aceite y condimento","Papas":"Verdura y fruta","Cebolla":"Verdura y fruta","Tomate":"Verdura y fruta","Zanahoria":"Verdura y fruta","Lechuga":"Verdura y fruta","Zapallo":"Verdura y fruta","Pimentón":"Verdura y fruta","Ajo":"Verdura y fruta","Palta":"Verdura y fruta","Limón":"Verdura y fruta","Champiñones":"Verdura y fruta","Pan":"Pan y masa","Masa de pizza":"Pan y masa"};
+const COL={vegano:"var(--veg)",vegetariano:"var(--vgt)",normal:"var(--nor)",sopas_cremas:"var(--sop)"};
+const UNIS=["kg","g","un","L","ml"];
+const UNI={kg:["kg",1],g:["kg",.001],un:["un",1],L:["L",1],ml:["L",.001]};
+const TIPOS=["Proteínas animales","Proteínas vegetales","Legumbres","Verduras","Frutas","Lácteos","Huevos","Cereales y harinas","Pastas","Pan y masas","Aceites","Sal y especias","Azúcar y endulzantes","Maizena y espesantes","Caldos y bases","Salsas y conservas","Bebidas","Otros"];
+const CAT={
+ "Proteínas animales":["Pollo pechuga","Pollo trutro","Pollo entero","Vacuno","Carne molida","Posta","Cerdo","Costillar","Pescado","Salmón","Merluza","Mariscos","Jamón","Vienesas","Longaniza","Chorizo"],
+ "Proteínas vegetales":["Tofu","Seitán","Soya texturizada","Tempeh","Hamburguesa vegetal"],
+ "Legumbres":["Porotos","Porotos tórtola","Porotos negros","Porotos granados","Garbanzos","Lentejas","Arvejas secas","Habas"],
+ "Verduras":["Cebolla","Ajo","Pimentón","Tomate","Papa","Zanahoria","Zapallo italiano","Zapallo camote","Zapallo","Lechuga","Espinaca","Acelga","Repollo","Coliflor","Brócoli","Choclo","Arvejas verdes","Champiñones","Apio","Puerro","Pepino","Betarraga","Porotos verdes","Cilantro","Perejil","Cebollín","Berenjena"],
+ "Frutas":["Limón","Palta","Manzana","Plátano","Naranja","Pera","Durazno","Piña"],
+ "Lácteos":["Leche","Crema de leche","Queso","Mantequilla","Yogur"],
+ "Huevos":["Huevo"],
+ "Cereales y harinas":["Arroz","Arroz integral","Harina","Harina integral","Avena","Quínoa","Pan rallado"],
+ "Pastas":["Fideos","Spaghetti","Macarrones","Ñoquis","Canelones"],
+ "Pan y masas":["Pan","Masa de pizza","Masa de empanada","Masa hojaldre"],
+ "Aceites":["Aceite","Aceite de oliva","Aceite vegetal"],
+ "Sal y especias":["Sal","Pimienta","Orégano","Comino","Ají de color","Ají en polvo","Merkén","Laurel","Curry","Ajo en polvo","Nuez moscada","Canela"],
+ "Azúcar y endulzantes":["Azúcar","Azúcar flor","Miel","Stevia"],
+ "Maizena y espesantes":["Maizena","Fécula de papa","Gelatina sin sabor"],
+ "Caldos y bases":["Caldo de pollo","Caldo de verdura","Caldo de vacuno","Consomé en polvo","Concentrado de carne","Cubo de caldo"],
+ "Salsas y conservas":["Tomate triturado","Pasta de tomate","Salsa de soya","Vinagre","Mayonesa","Ketchup","Mostaza","Atún en lata","Aceitunas"],
+ "Bebidas":["Leche vegetal","Jugo natural"],
+ "Otros":[]
+};
 const nf=new Intl.NumberFormat("es-CL",{maximumFractionDigits:2});
 const norm=s=>String(s||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");
-const BASEK=new Map(Object.entries(BASE).map(([k,v])=>[norm(k),v]));
+const BASEK=new Map();
+for(const t of Object.keys(CAT))for(const n of CAT[t])BASEK.set(norm(n),{n,t});
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const pd=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,(m||1)-1,d||1)};
@@ -325,15 +338,16 @@ const fCorta=s=>{const p=String(s).split("-");return `${p[2]}-${p[1]}-${p[0]}`};
 const hora=t=>{const d=t?new Date(t):null;return d&&!isNaN(d)?d.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"}):""};
 const ms=t=>Date.parse(t)||0;
 const r6=x=>Math.round(x*1e6)/1e6;
+const fmtIn=n=>String(r6(Number(n)||0)).replace(".",",");
 function fq(v,u){if(u==="kg")return v<1?nf.format(v*1000)+" g":nf.format(v)+" kg";if(u==="L")return v<1?nf.format(v*1000)+" ml":nf.format(v)+" L";return nf.format(v)+" un"}
-function tot(rs){const t={kg:0,L:0,un:0,n:rs.length};for(const r of rs){if(r.base_u==="kg"||r.base_u==="L"||r.base_u==="un")t[r.base_u]+=Number(r.base)||0}return t}
+function tot(rs){const t={kg:0,L:0,un:0,n:rs.length};for(const r of rs){const b=r.base_u;if(b==="kg"||b==="L"||b==="un")t[b]+=Number(r.base)||0}return t}
 function fqs(t){const p=[];if(t.kg)p.push(fq(r6(t.kg),"kg"));if(t.L)p.push(fq(r6(t.L),"L"));if(t.un)p.push(fq(r6(t.un),"un"));return p.join(" · ")||"Sin consumo"}
+function porPersona(t,p){return{kg:p>0?(t.kg||0)/p:0,L:p>0?(t.L||0)/p:0,un:p>0?(t.un||0)/p:0,n:0}}
+const sumaPers=ls=>ls.reduce((s,l)=>s+(Number(l.personas)||0),0);
 
-if(CFG.nombreCocina){document.title=CFG.nombreCocina;for(const e of document.querySelectorAll(".nombre-app"))e.textContent=CFG.nombreCocina}
-
-let fechaAuto=hoy();
-let sb=null,uid=null,perfil=null,editing=null,saving=false,tab="registrar",canal=null;
-let diaRows=[],repRows=[],sugRows=[],cargadoDia=false,cargadoRep=false,repKey="";
+let sb=null,uid=null,perfil=null,canal=null,tab="registrar",saving=false,edit=null,borrar=null;
+let diaL=[],diaR=[],repL=[],repR=[],sugRows=[],cargadoDia=false,cargadoRep=false,repKey="",fechaAuto=hoy();
+const conocidos=new Map();
 
 function pantalla(p){for(const id of ["p-login","p-aviso","p-app"])$(id).hidden=id!==p}
 function aviso(t,x,{salir=false,reintentar=false}={}){$("a-titulo").textContent=t;$("a-texto").textContent=x;$("a-salir").hidden=!salir;$("a-reintentar").hidden=!reintentar;pantalla("p-aviso")}
@@ -341,9 +355,8 @@ function estado(t,k){const e=$("estado");e.textContent=t;e.className="estado "+(
 let tt=null;
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),3200)}
 const esJefe=()=>perfil?.rol==="jefe";
-const puede=r=>esJefe()||(perfil?.rol==="cocina"&&r.autor===uid);
+const puede=l=>esJefe()||(perfil?.rol==="cocina"&&l.autor===uid);
 
-$("f-tipo").innerHTML=TIPOS.map(t=>`<option>${esc(t)}</option>`).join("");
 $("r-tipo").innerHTML=`<option value="">Todos</option>`+TIPOS.map(t=>`<option>${esc(t)}</option>`).join("");
 
 // ---------- Datos ----------
@@ -359,18 +372,21 @@ async function traer(q){
 }
 function rango(){let a=$("r-desde").value||hoy(),b=$("r-hasta").value||hoy();if(a>b)[a,b]=[b,a];return[a,b]}
 async function cargarDia(){
-  const fechas=[...new Set([hoy(),$("f-fecha").value||hoy()])];
-  diaRows=await traer(()=>sb.from("registros").select("*").in("fecha",fechas).order("creado",{ascending:false}));
+  const ff=[...new Set([hoy(),$("f-fecha").value||hoy()])];
+  diaL=await traer(()=>sb.from("lotes").select("*").in("fecha",ff).order("creado",{ascending:false}));
+  diaR=await traer(()=>sb.from("registros").select("*").in("fecha",ff));
   cargadoDia=true;
 }
 async function cargarRep(){
   const[a,b]=rango();repKey=a+"|"+b;
-  repRows=await traer(()=>sb.from("registros").select("*").gte("fecha",a).lte("fecha",b).order("fecha",{ascending:false}).order("creado",{ascending:false}));
+  repL=await traer(()=>sb.from("lotes").select("*").gte("fecha",a).lte("fecha",b).order("fecha",{ascending:false}).order("creado",{ascending:false}));
+  repR=await traer(()=>sb.from("registros").select("*").gte("fecha",a).lte("fecha",b));
   cargadoRep=true;
 }
 async function cargarSug(){
   const{data,error}=await sb.from("registros").select("insumo,insumo_key,tipo,unidad,creado").order("creado",{ascending:false}).limit(1000);
   if(!error)sugRows=data;
+  renderSug();
 }
 let enCurso=null,otraVez=false;
 async function recargar(){
@@ -395,8 +411,10 @@ const programar=(ms=500)=>{clearTimeout(tProg);tProg=setTimeout(recargar,ms)};
 
 function conectarTiempoReal(){
   if(canal)sb.removeChannel(canal);
-  canal=sb.channel("registros-cambios")
-    .on("postgres_changes",{event:"*",schema:"public",table:"registros"},()=>{programar();cargarSug()})
+  const avisa=()=>{programar();cargarSug()};
+  canal=sb.channel("cocina-cambios")
+    .on("postgres_changes",{event:"*",schema:"public",table:"lotes"},avisa)
+    .on("postgres_changes",{event:"*",schema:"public",table:"registros"},avisa)
     .subscribe(st=>{
       if(st==="SUBSCRIBED")estado("En línea · se actualiza solo","ok");
       else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT")estado("En línea · se actualiza cada minuto","ok");
@@ -404,21 +422,27 @@ function conectarTiempoReal(){
 }
 
 // ---------- Vista ----------
-function fila(r){
-  const c=COL[r.dieta]||"var(--muted)",id=esc(r.id);
-  return `<li class="it" style="--c:${c}"><span class="dot"></span><div class="it-t"><b>${esc(r.insumo)}</b><span class="m">${esc(DIE[r.dieta]||r.dieta)} · ${esc(r.tipo)}${r.creado?" · "+esc(hora(r.creado)):""}${r.responsable?" · "+esc(r.responsable):""}${r.editado?" · editado":""}</span>${r.nota?`<span class="m">${esc(r.nota)}</span>`:""}</div><span class="q">${esc(nf.format(Number(r.cantidad)||0))} ${esc(r.unidad)}</span>${puede(r)?`<div class="ac"><button type="button" class="mini" data-ed="${id}">Editar</button><button type="button" class="mini" data-del="${id}">Borrar</button></div>`:""}</li>`;
+const filaReg=r=>`<li class="it"><div class="it-t"><b>${esc(r.insumo)}</b><span class="m">${esc(r.tipo)}</span></div><span class="q">${esc(nf.format(Number(r.cantidad)||0))} ${esc(r.unidad)}</span></li>`;
+function tarjeta(l,rs){
+  const regs=rs.filter(r=>r.lote_id===l.id).sort((a,b)=>TIPOS.indexOf(a.tipo)-TIPOS.indexOf(b.tipo)||a.insumo.localeCompare(b.insumo,"es"));
+  const t=tot(regs),p=Number(l.personas)||1;
+  const pers=`${l.personas} ${Number(l.personas)===1?"persona":"personas"}`;
+  const meta=[l.responsable,hora(l.creado),l.nota,l.editado?"editado":""].filter(Boolean).join(" · ");
+  return `<div class="lote" style="--c:${COL[l.dieta]||"var(--muted)"}"><div class="lh"><div><b>${esc(DIE[l.dieta])} · ${esc(pers)}</b><span class="m">${esc(meta)}</span></div>${puede(l)?`<div class="ac"><button type="button" class="mini" data-edl="${esc(l.id)}">Editar</button><button type="button" class="mini" data-dell="${esc(l.id)}">Borrar</button></div>`:""}</div><ul class="lista">${regs.map(filaReg).join("")||'<li class="vacio">Sin insumos</li>'}</ul><p class="tl">${esc(fqs(t))} · por persona: ${esc(fqs(porPersona(t,p)))}</p></div>`;
 }
 function renderHoy(){
-  const h=hoy(),rs=diaRows.filter(r=>r.fecha===h),t=tot(rs);
-  const cel=(l,n,txt,c)=>`<div style="--c:${c}"><div class="l">${esc(l)}</div><div class="n">${esc(n)}</div><div class="t">${esc(txt)}</div></div>`;
-  $("hoy-kpi").innerHTML=cel("Hoy, "+fLarga(h),t.n+(t.n===1?" registro":" registros"),fqs(t),"#f4f5f2")+DK.map(k=>{const x=tot(rs.filter(r=>r.dieta===k));return cel(DIE[k],String(x.n),fqs(x),COL[k])}).join("");
+  const h=hoy(),ls=diaL.filter(l=>l.fecha===h),rs=diaR;
+  const cel=(l,n,t,c)=>`<div style="--c:${c}"><div class="l">${esc(l)}</div><div class="n">${esc(n)}</div><div class="t">${t}</div></div>`;
+  const ids=new Set(ls.map(l=>l.id));
+  let html=cel("Hoy, "+fLarga(h),`${ls.length} ${ls.length===1?"lote":"lotes"}`,esc(fqs(tot(rs.filter(r=>ids.has(r.lote_id))))),"#f4f5f2");
+  html+=DK.map(k=>{const lk=ls.filter(l=>l.dieta===k);if(!lk.length)return "";const ik=new Set(lk.map(l=>l.id));return cel(DIE[k],`${sumaPers(lk)} pers.`,esc(fqs(tot(rs.filter(r=>ik.has(r.lote_id))))),COL[k])}).join("");
+  $("hoy-kpi").innerHTML=html;
 }
 let lastSug="";
-const conocidos=new Map();
 function renderSug(){
   conocidos.clear();
-  for(const r of [...sugRows,...diaRows].sort((a,b)=>ms(a.creado)-ms(b.creado)))if(r.insumo_key)conocidos.set(r.insumo_key,{n:r.insumo,tipo:r.tipo,unidad:r.unidad});
-  const names=new Map(Object.keys(BASE).map(n=>[norm(n),n]));
+  for(const r of [...sugRows,...diaR].sort((a,b)=>ms(a.creado)-ms(b.creado)))if(r.insumo_key)conocidos.set(r.insumo_key,{n:r.insumo,tipo:r.tipo,unidad:r.unidad});
+  const names=new Map([...BASEK].map(([k,v])=>[k,v.n]));
   for(const[k,v] of conocidos)names.set(k,v.n);
   const list=[...names.values()].sort((a,b)=>a.localeCompare(b,"es"));
   const key=list.join("|");if(key===lastSug)return;lastSug=key;
@@ -427,59 +451,79 @@ function renderSug(){
 function renderDia(){
   const f=$("f-fecha").value||hoy();
   $("dia-titulo").textContent=f===hoy()?"Registrado hoy":"Registrado el "+fLarga(f);
-  const rs=diaRows.filter(r=>r.fecha===f).sort((a,b)=>ms(b.creado)-ms(a.creado));
-  $("dia-tot").innerHTML=DK.map(k=>{const x=tot(rs.filter(r=>r.dieta===k));return `<div class="tot" style="--c:${COL[k]}"><b>${esc(DIE[k])} · ${x.n}</b>${esc(fqs(x))}</div>`}).join("");
-  $("dia-lista").innerHTML=rs.length?rs.map(fila).join(""):`<li class="vacio">${cargadoDia?"Todavía no hay nada anotado este día. Lo que guardes aparecerá aquí.":"Cargando registros…"}</li>`;
-}
-function filtrados(){
-  const d=$("r-dieta").value,t=$("r-tipo").value,q=norm($("r-buscar").value);
-  return repRows.filter(r=>(!d||r.dieta===d)&&(!t||r.tipo===t)&&(!q||(r.insumo_key||"").includes(q)));
+  const ls=diaL.filter(l=>l.fecha===f).sort((a,b)=>ms(b.creado)-ms(a.creado));
+  const rs=diaR.filter(r=>r.fecha===f);
+  $("dia-tot").innerHTML=DK.map(k=>{const lk=ls.filter(l=>l.dieta===k);if(!lk.length)return "";const ik=new Set(lk.map(l=>l.id));return `<div class="tot" style="--c:${COL[k]}"><b>${esc(DIE[k])} · ${sumaPers(lk)} pers.</b>${esc(fqs(tot(rs.filter(r=>ik.has(r.lote_id)))))}</div>`}).join("");
+  $("dia-lista").innerHTML=ls.length?ls.map(l=>tarjeta(l,rs)).join(""):`<p class="vacio">${cargadoDia?"Todavía no hay nada anotado este día. Usa el formulario de la izquierda.":"Cargando registros…"}</p>`;
 }
 function agrupar(rs){
   const g=new Map();
   for(const r of rs){
-    const k=(r.insumo_key||norm(r.insumo))+"|"+r.base_u;let x=g.get(k);
-    if(!x){x={insumo:r.insumo,tipo:r.tipo,u:r.base_u,vegano:0,vegetariano:0,normal:0,total:0,c:0};g.set(k,x)}
+    const k=(r.insumo_key||norm(r.insumo))+"|"+r.base_u;
+    let x=g.get(k);
+    if(!x){x={insumo:r.insumo,tipo:r.tipo,u:r.base_u,total:0,c:0};for(const d of DK)x[d]=0;g.set(k,x)}
     const v=Number(r.base)||0;if(r.dieta in DIE)x[r.dieta]+=v;x.total+=v;
     if(ms(r.creado)>=x.c){x.c=ms(r.creado);x.insumo=r.insumo;x.tipo=r.tipo}
   }
-  return [...g.values()];
+  return[...g.values()];
 }
-function textoResumen(rs){
+function filtradoRep(){
+  const[a,b]=rango(),d=$("r-dieta").value,t=$("r-tipo").value,q=norm($("r-buscar").value);
+  const ls=repL.filter(l=>l.fecha>=a&&l.fecha<=b&&(!d||l.dieta===d));
+  const ids=new Set(ls.map(l=>l.id));
+  const rs=repR.filter(r=>ids.has(r.lote_id)&&(!t||r.tipo===t)&&(!q||(r.insumo_key||"").includes(q)));
+  const hayFiltro=!!(t||q);
+  const ls2=hayFiltro?ls.filter(l=>rs.some(r=>r.lote_id===l.id)):ls;
+  return{ls,ls2,rs,a,b};
+}
+function textoResumen(ls,rs){
   const[a,b]=rango();
   const L=[`${CFG.nombreCocina||"Consumo de cocina"}: ${a===b?fCorta(a):fCorta(a)+" al "+fCorta(b)}`];
-  const t=tot(rs);L.push(`${t.n} registros · ${fqs(t)}`);
+  L.push(`${ls.length} ${ls.length===1?"lote":"lotes"} · ${fqs(tot(rs))}`);
   for(const k of DK){
-    const s=rs.filter(r=>r.dieta===k);if(!s.length)continue;
-    L.push("",`${DIE[k].toUpperCase()} (${s.length} registros · ${fqs(tot(s))})`);
-    for(const x of agrupar(s).sort((p,q)=>TIPOS.indexOf(p.tipo)-TIPOS.indexOf(q.tipo)||q.total-p.total))L.push(`- ${x.insumo}: ${fq(r6(x.total),x.u)}`);
+    const lk=ls.filter(l=>l.dieta===k);if(!lk.length)continue;
+    const ik=new Set(lk.map(l=>l.id)),pers=sumaPers(lk),t=tot(rs.filter(r=>ik.has(r.lote_id))),regs=rs.filter(r=>ik.has(r.lote_id));
+    L.push("",`${DIE[k].toUpperCase()} · ${pers} personas`,`Total: ${fqs(t)}`,`Por persona: ${fqs(porPersona(t,pers))}`);
+    for(const tp of TIPOS){
+      const s=agrupar(regs.filter(r=>r.tipo===tp)).filter(x=>x[k]>0||x.total>0).sort((p,q)=>q.total-p.total);
+      if(!s.length)continue;
+      L.push(`  ${tp}:`);
+      for(const x of s)L.push(`   - ${x.insumo}: ${fq(r6(x.total),x.u)}`);
+    }
   }
-  if(!rs.length)L.push("","Sin registros en este rango.");
+  if(!ls.length)L.push("","Sin registros en este rango.");
   return L.join("\n");
 }
+let ultimo={rs:[],ls:[]};
 function renderReporte(){
-  const[a,b]=rango(),rs=filtrados();
+  const{ls,ls2,rs,a,b}=filtradoRep();
+  ultimo={rs,ls};
   const bq=$("r-buscar").value.trim();
   const fil=[$("r-dieta").value&&DIE[$("r-dieta").value],$("r-tipo").value,bq&&"“"+bq+"”"].filter(Boolean);
   $("r-titulo").textContent=(a===b?(a===hoy()?"Consumo de hoy":"Consumo del "+fLarga(a)):`Consumo del ${fCorta(a)} al ${fCorta(b)}`)+(fil.length?" · "+fil.join(" · "):"");
-  const t=tot(rs);
-  const kc=(l,n,txt,c)=>`<div style="--c:${c}"><div class="l">${esc(l)}</div><div class="n">${esc(n)}</div><div class="t">${esc(txt)}</div></div>`;
-  $("r-kpis").innerHTML=kc("Total",t.n+" reg.",fqs(t),"var(--ink)")+DK.map(k=>{const x=tot(rs.filter(r=>r.dieta===k));return kc(DIE[k],x.n+" reg.",fqs(x),COL[k])}).join("");
+  const kc=(l,n,t,c)=>`<div style="--c:${c}"><div class="l">${esc(l)}</div><div class="n">${esc(n)}</div><div class="t">${t}</div></div>`;
+  let kp=kc("Total",`${ls.length} ${ls.length===1?"lote":"lotes"}`,esc(fqs(tot(rs))),"var(--ink)");
+  kp+=DK.map(k=>{
+    const lk=ls.filter(l=>l.dieta===k);if(!lk.length)return "";
+    const ik=new Set(lk.map(l=>l.id)),pers=sumaPers(lk),t=tot(rs.filter(r=>ik.has(r.lote_id)));
+    return kc(DIE[k],`${pers} pers.`,`${esc(fqs(t))}<br>Por persona: ${esc(fqs(porPersona(t,pers)))}`,COL[k]);
+  }).join("");
+  $("r-kpis").innerHTML=kp;
   const g=agrupar(rs);
   const top=g.filter(x=>x.u==="kg").sort((p,q)=>q.total-p.total).slice(0,8),mx=top[0]?.total||1;
   $("r-top").innerHTML=top.length?top.map(x=>`<div class="bar"><span>${esc(x.insumo)}</span><i style="width:${Math.max(2,x.total/mx*100).toFixed(1)}%"></i><b>${esc(fq(r6(x.total),"kg"))}</b></div>`).join(""):`<p class="vacio">Sin insumos medidos en peso en este rango.</p>`;
   const rows=[];
-  for(const tp of [...TIPOS,...new Set(g.map(x=>x.tipo).filter(x=>!TIPOS.includes(x)))]){
+  for(const tp of TIPOS){
     const s=g.filter(x=>x.tipo===tp).sort((p,q)=>q.total-p.total);if(!s.length)continue;
     const st={kg:0,L:0,un:0};for(const x of s)st[x.u]=(st[x.u]||0)+x.total;
-    rows.push(`<tr class="grp"><td colspan="5" data-l="">${esc(tp)}<span>${esc(fqs(st))}</span></td></tr>`);
+    rows.push(`<tr class="grp"><td colspan="6" data-l="">${esc(tp)}<span>${esc(fqs(st))}</span></td></tr>`);
     for(const x of s)rows.push(`<tr><td>${esc(x.insumo)}</td>${DK.map(k=>`<td>${x[k]?esc(fq(r6(x[k]),x.u)):""}</td>`).join("")}<td class="tt">${esc(fq(r6(x.total),x.u))}</td></tr>`);
   }
-  $("r-tabla").tBodies[0].innerHTML=rows.join("")||`<tr><td colspan="5" data-l="" class="vacio">${cargadoRep?"Sin registros en este rango.":"Cargando…"}</td></tr>`;
-  const ord=rs.slice(0,500);
-  const porDia=new Map();for(const r of ord){if(!porDia.has(r.fecha))porDia.set(r.fecha,[]);porDia.get(r.fecha).push(r)}
-  $("detalle").innerHTML=ord.length?[...porDia].map(([f,l])=>`<div class="dia"><h4>${esc(fLarga(f))} · ${l.length}</h4><ul class="lista">${l.map(fila).join("")}</ul></div>`).join("")+(rs.length>500?`<p class="nota">Se muestran los 500 más recientes. Descarga el CSV para verlos todos.</p>`:""):`<p class="vacio">${cargadoRep?"No hay registros con estos filtros.":"Cargando registros…"}</p>`;
-  const txt=textoResumen(rs);
+  $("r-tabla").tBodies[0].innerHTML=rows.join("")||`<tr><td colspan="6" data-l="" class="vacio">${cargadoRep?"Sin registros en este rango.":"Cargando…"}</td></tr>`;
+  const orden=[...ls2].sort((p,q)=>q.fecha.localeCompare(p.fecha)||ms(q.creado)-ms(p.creado)).slice(0,300);
+  const porDia=new Map();for(const l of orden){if(!porDia.has(l.fecha))porDia.set(l.fecha,[]);porDia.get(l.fecha).push(l)}
+  $("detalle").innerHTML=orden.length?[...porDia].map(([f,l])=>`<div class="dia"><h4>${esc(fLarga(f))}</h4>${l.map(x=>tarjeta(x,rs)).join("")}</div>`).join("")+(ls2.length>300?`<p class="nota">Se muestran los 300 lotes más recientes. Descarga el CSV para verlos todos.</p>`:""):`<p class="vacio">${cargadoRep?"No hay registros con estos filtros.":"Cargando registros…"}</p>`;
+  const txt=textoResumen(ls,rs);
   $("r-texto").textContent=txt;
   $("b-wsp").href="https://wa.me/?text="+encodeURIComponent(txt.length>3500?txt.slice(0,3500)+"\n…":txt);
 }
@@ -514,24 +558,81 @@ for(const id of ["r-dieta","r-tipo"])$(id).addEventListener("change",render);
 $("r-buscar").addEventListener("input",render);
 $("f-fecha").addEventListener("change",()=>{render();programar(50)});
 
-function selUnidad(u){const e=$("u-"+u);if(e)e.checked=true}
-$("f-insumo").addEventListener("change",()=>{
-  if(editing)return;
-  const k=norm($("f-insumo").value),c=conocidos.get(k);
-  if(c){if(TIPOS.includes(c.tipo))$("f-tipo").value=c.tipo;if(c.unidad)selUnidad(c.unidad)}
-  else if(BASEK.has(k))$("f-tipo").value=BASEK.get(k);
-});
-
-function limpiar(){
-  $("f-insumo").value="";$("f-cant").value="";$("f-nota").value="";$("f-error").textContent="";
-  editing=null;$("form-titulo").textContent="Nuevo registro";$("f-cancelar").hidden=true;$("f-guardar").textContent="Guardar registro";
+// ---------- Formulario por lote ----------
+const filas=$("filas");
+const buscarLote=id=>[...diaL,...repL].find(l=>l.id===id);
+function nuevaFila(v={}){
+  const d=document.createElement("div");d.className="fila";
+  if(v.id)d.dataset.id=v.id;
+  d.innerHTML=`<input class="r-ins" list="lista-insumos" autocomplete="off" placeholder="Insumo, ej: porotos" aria-label="Insumo" value="${esc(v.insumo||"")}"><select class="r-tipo" aria-label="Tipo de insumo">${TIPOS.map(t=>`<option${t===(v.tipo||"Otros")?" selected":""}>${esc(t)}</option>`).join("")}</select><input class="r-cant" inputmode="decimal" autocomplete="off" placeholder="Cantidad" aria-label="Cantidad" value="${v.cantidad!=null?esc(fmtIn(v.cantidad)):""}"><select class="r-uni" aria-label="Unidad">${UNIS.map(u=>`<option${u===(v.unidad||"kg")?" selected":""}>${u}</option>`).join("")}</select><button type="button" class="x" aria-label="Quitar esta fila">✕</button>`;
+  filas.appendChild(d);return d;
 }
-$("f-cancelar").addEventListener("click",()=>{limpiar();render()});
-
+filas.addEventListener("change",e=>{
+  if(!e.target.classList.contains("r-ins"))return;
+  const row=e.target.closest(".fila"),k=norm(e.target.value);
+  const c=conocidos.get(k),base=BASEK.get(k);
+  const t=c?.tipo||base?.t;
+  if(t)row.querySelector(".r-tipo").value=t;
+  if(c?.unidad&&UNIS.includes(c.unidad))row.querySelector(".r-uni").value=c.unidad;
+});
+filas.addEventListener("click",e=>{
+  const b=e.target.closest(".x");if(!b)return;
+  b.closest(".fila").remove();
+  if(!filas.children.length)nuevaFila();
+});
+$("b-fila").addEventListener("click",()=>{nuevaFila().querySelector(".r-ins").focus()});
+function setDieta(k){for(const r of document.querySelectorAll('input[name=dieta]'))r.checked=r.value===k}
+function resetForm(){
+  edit=null;
+  $("form-titulo").textContent="Nuevo registro del día";$("f-guardar").textContent="Guardar registro";$("f-cancelar").hidden=true;
+  $("f-personas").value="";$("f-nota").value="";$("f-error").textContent="";
+  setDieta(null);filas.innerHTML="";nuevaFila();
+}
+$("f-cancelar").addEventListener("click",resetForm);
+function cargarEdicion(id){
+  const l=buscarLote(id);if(!l)return;
+  const vistos=new Map([...diaR,...repR].map(r=>[r.id,r]));
+  const regs=[...vistos.values()].filter(r=>r.lote_id===id).sort((a,b)=>TIPOS.indexOf(a.tipo)-TIPOS.indexOf(b.tipo));
+  edit={lote:id};
+  $("f-fecha").value=l.fecha;$("f-personas").value=l.personas;
+  $("f-resp").value=l.responsable||$("f-resp").value;$("f-nota").value=l.nota||"";
+  setDieta(l.dieta);
+  filas.innerHTML="";
+  for(const r of regs)nuevaFila({id:r.id,insumo:r.insumo,tipo:r.tipo,cantidad:r.cantidad,unidad:r.unidad});
+  if(!regs.length)nuevaFila();
+  $("form-titulo").textContent="Editando registro del "+fCorta(l.fecha);
+  $("f-guardar").textContent="Guardar cambios";$("f-cancelar").hidden=false;$("f-error").textContent="";
+  setTab("registrar");
+  $("form").scrollIntoView({block:"start"});
+}
+const payloadReg=(r,l)=>({fecha:l.fecha,dieta:l.dieta,insumo:r.insumo,insumo_key:r.insumo_key,tipo:r.tipo,cantidad:r.cantidad,unidad:r.unidad});
+async function crearLote(lote,rows){
+  const{data,error}=await sb.from("lotes").insert(lote).select("id");
+  if(error)throw error;
+  const id=data?.[0]?.id;if(!id)throw{code:"42501"};
+  const{error:e2}=await sb.from("registros").insert(rows.map(r=>({...payloadReg(r,lote),lote_id:id})));
+  if(e2){await sb.from("lotes").delete().eq("id",id);throw e2}
+}
+async function actualizarLote(id,lote,rows){
+  const{data,error}=await sb.from("lotes").update({...lote,editado:new Date().toISOString()}).eq("id",id).select("id");
+  if(error)throw error;
+  if(!data?.length)throw{code:"42501"};
+  const quedan=new Set(rows.filter(r=>r.id).map(r=>r.id));
+  const antes=new Set([...diaR,...repR].filter(r=>r.lote_id===id).map(r=>r.id));
+  const quitar=[...antes].filter(x=>!quedan.has(x));
+  if(quitar.length){const{error:e}=await sb.from("registros").delete().in("id",quitar);if(e)throw e}
+  for(const r of rows.filter(r=>r.id)){
+    const{data:d2,error:e}=await sb.from("registros").update(payloadReg(r,lote)).eq("id",r.id).select("id");
+    if(e)throw e;
+    if(!d2?.length)throw{code:"42501"};
+  }
+  const nuevos=rows.filter(r=>!r.id);
+  if(nuevos.length){const{error:e}=await sb.from("registros").insert(nuevos.map(r=>({...payloadReg(r,lote),lote_id:id})));if(e)throw e}
+}
 function mensajeError(e){
   const c=e?.code||"";
   if(c==="42501"||/row-level security|permission/i.test(e?.message||""))return "No tienes permiso para hacer esto.";
-  if(c==="23514")return "Algún dato no es válido. Revisa la cantidad, la unidad y el tipo.";
+  if(c==="23514")return "Algún dato no es válido. Revisa las cantidades, la unidad y el menú.";
   return "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.";
 }
 $("form").addEventListener("submit",async e=>{
@@ -539,47 +640,43 @@ $("form").addEventListener("submit",async e=>{
   if(saving)return;
   const err=m=>{$("f-error").textContent=m};
   const dieta=document.querySelector('input[name=dieta]:checked')?.value;
-  const unidad=document.querySelector('input[name=unidad]:checked')?.value;
-  const insumo=$("f-insumo").value.trim().replace(/\s+/g," ");
-  const cant=parseFloat($("f-cant").value.replace(/\s/g,"").replace(",","."));
   const fecha=$("f-fecha").value||hoy();
-  if(!dieta)return err("Elige el menú: vegano, vegetariano o normal.");
-  if(!insumo)return err("Escribe qué insumo se usó.");
-  if(!(cant>0)||cant>100000)return err("Escribe una cantidad válida (mayor que 0).");
-  if(!unidad)return err("Elige la unidad: kg, g, un, L o ml.");
+  const personas=parseInt($("f-personas").value,10);
+  if(!dieta)return err("Elige el menú: vegano, vegetariano, normal, o sopas, consomés y cremas.");
   if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha))return err("Revisa la fecha.");
-  const data={fecha,insumo:insumo.slice(0,80),insumo_key:norm(insumo).slice(0,80),tipo:$("f-tipo").value,dieta,cantidad:Math.round(cant*1000)/1000,unidad,nota:$("f-nota").value.trim().slice(0,200),responsable:$("f-resp").value.trim().slice(0,60)};
+  if(!(personas>0)||personas>5000)return err("Escribe cuántas personas se cocinaron (mayor que 0).");
+  const rows=[];
+  for(const f of filas.querySelectorAll(".fila")){
+    const insumo=f.querySelector(".r-ins").value.trim().replace(/\s+/g," ");
+    const cantTxt=f.querySelector(".r-cant").value.trim();
+    if(!insumo&&!cantTxt)continue;
+    if(!insumo)return err("Hay una fila con cantidad y sin nombre de insumo.");
+    const cant=parseFloat(cantTxt.replace(/\s/g,"").replace(",","."));
+    if(!(cant>0)||cant>100000)return err(`Revisa la cantidad de "${insumo}" (debe ser mayor que 0).`);
+    rows.push({id:f.dataset.id||null,insumo:insumo.slice(0,80),insumo_key:norm(insumo).slice(0,80),tipo:f.querySelector(".r-tipo").value,cantidad:Math.round(cant*1000)/1000,unidad:f.querySelector(".r-uni").value});
+  }
+  if(!rows.length)return err("Agrega al menos un insumo.");
+  const lote={fecha,dieta,personas,nota:$("f-nota").value.trim().slice(0,200),responsable:$("f-resp").value.trim().slice(0,60)};
   saving=true;$("f-guardar").disabled=true;err("");
   try{
-    let res;
-    if(editing){data.editado=new Date().toISOString();res=await sb.from("registros").update(data).eq("id",editing.id).select("id")}
-    else res=await sb.from("registros").insert(data).select("id");
-    if(res.error)throw res.error;
-    if(!res.data?.length)throw {code:"42501"};
-    try{localStorage.setItem("cocina.resp",data.responsable)}catch{}
-    toast(`${editing?"Actualizado":"Guardado"}: ${nf.format(cant)} ${unidad} de ${insumo} (${DIE[dieta]})`);
-    limpiar();$("f-insumo").focus();
+    if(edit)await actualizarLote(edit.lote,lote,rows);
+    else await crearLote(lote,rows);
+    try{localStorage.setItem("cocina.resp",lote.responsable)}catch{}
+    toast(`${edit?"Actualizado":"Guardado"}: ${rows.length} ${rows.length===1?"insumo":"insumos"} · ${DIE[dieta]} · ${personas} personas`);
+    resetForm();
     programar(0);cargarSug();
   }catch(x){console.error(x);err(mensajeError(x))}
   finally{saving=false;$("f-guardar").disabled=false}
 });
 
-const buscar=id=>diaRows.find(r=>r.id===id)||repRows.find(r=>r.id===id);
-let borrar=null;
+// ---------- Borrar lote ----------
 document.addEventListener("click",e=>{
-  const ed=e.target.closest("[data-ed]"),del=e.target.closest("[data-del]");
-  if(ed){
-    const r=buscar(ed.dataset.ed);if(!r)return;
-    editing={id:r.id};
-    $("f-insumo").value=r.insumo||"";$("f-cant").value=nf.format(Number(r.cantidad)||0).replace(/\./g,"");$("f-nota").value=r.nota||"";$("f-resp").value=r.responsable||$("f-resp").value;$("f-fecha").value=r.fecha;
-    if(TIPOS.includes(r.tipo))$("f-tipo").value=r.tipo;
-    const de=$("d-"+r.dieta);if(de)de.checked=true;selUnidad(r.unidad);
-    $("form-titulo").textContent="Editando registro";$("f-guardar").textContent="Guardar cambios";$("f-cancelar").hidden=false;$("f-error").textContent="";
-    setTab("registrar");programar(0);$("form").scrollIntoView({block:"start"});$("f-cant").focus();
-  }
-  if(del){
-    const r=buscar(del.dataset.del);if(!r)return;
-    borrar=r;$("m-p").textContent=`${r.insumo}: ${nf.format(Number(r.cantidad)||0)} ${r.unidad} (${DIE[r.dieta]||r.dieta}), ${fCorta(r.fecha)}. Esto no se puede deshacer.`;
+  const ed=e.target.closest("[data-edl]"),dl=e.target.closest("[data-dell]");
+  if(ed)cargarEdicion(ed.dataset.edl);
+  if(dl){
+    const l=buscarLote(dl.dataset.dell);if(!l)return;
+    borrar=l;
+    $("m-p").textContent=`${DIE[l.dieta]} · ${l.personas} personas · ${fCorta(l.fecha)}. Se borran también todos sus insumos. Esto no se puede deshacer.`;
     $("modal").hidden=false;$("m-no").focus();
   }
 });
@@ -588,15 +685,18 @@ $("m-no").addEventListener("click",cerrar);
 $("modal").addEventListener("click",e=>{if(e.target===$("modal"))cerrar()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").hidden)cerrar()});
 $("m-si").addEventListener("click",async()=>{
-  const r=borrar;if(!r)return;$("m-si").disabled=true;
+  const l=borrar;if(!l)return;$("m-si").disabled=true;
   try{
-    const{data,error}=await sb.from("registros").delete().eq("id",r.id).select("id");
-    if(error)throw error;if(!data?.length)throw {code:"42501"};
-    toast("Registro borrado");if(editing?.id===r.id)limpiar();programar(0);
+    const{data,error}=await sb.from("lotes").delete().eq("id",l.id).select("id");
+    if(error)throw error;
+    if(!data?.length)throw{code:"42501"};
+    if(edit?.lote===l.id)resetForm();
+    toast("Registro borrado");programar(0);
   }catch(x){toast(mensajeError(x)==="No tienes permiso para hacer esto."?"No tienes permiso para borrar este registro":"No se pudo borrar")}
   finally{$("m-si").disabled=false;cerrar()}
 });
 
+// ---------- Copiar, WhatsApp, CSV ----------
 $("b-copiar").addEventListener("click",()=>{
   const t=$("r-texto").textContent;
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Resumen copiado. Pégalo en WhatsApp o en un correo.")).catch(()=>{const s=getSelection(),rg=document.createRange();rg.selectNodeContents($("r-texto"));s.removeAllRanges();s.addRange(rg);toast("Texto seleccionado: cópialo con el menú del teléfono.")});
@@ -604,9 +704,10 @@ $("b-copiar").addEventListener("click",()=>{
 const cell=v=>{let s=String(v??"");if(/^[=+\-@\t]/.test(s))s="'"+s;return /[;"\n\r]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
 const num=n=>String(r6(Number(n)||0)).replace(".",",");
 $("b-csv").addEventListener("click",()=>{
-  const[a,b]=rango(),rs=[...filtrados()].sort((p,q)=>p.fecha.localeCompare(q.fecha)||ms(p.creado)-ms(q.creado));
-  const L=[["Fecha","Hora","Menú","Tipo","Insumo","Cantidad","Unidad","Cantidad base","Unidad base","Responsable","Nota"].join(";")];
-  for(const r of rs)L.push([fCorta(r.fecha),hora(r.creado),DIE[r.dieta]||r.dieta,r.tipo,r.insumo,num(r.cantidad),r.unidad,num(r.base),r.base_u,r.responsable,r.nota].map(cell).join(";"));
+  const{a,b}=filtradoRep(),lm=new Map(ultimo.ls.map(l=>[l.id,l]));
+  const rs=[...ultimo.rs].sort((p,q)=>p.fecha.localeCompare(q.fecha)||ms(p.creado)-ms(q.creado));
+  const L=[["Fecha","Menú","Personas","Responsable","Nota","Tipo","Insumo","Cantidad","Unidad","Cantidad base","Unidad base"].join(";")];
+  for(const r of rs){const l=lm.get(r.lote_id)||{};L.push([fCorta(r.fecha),DIE[r.dieta]||r.dieta,l.personas??"",l.responsable||"",l.nota||"",r.tipo,r.insumo,num(r.cantidad),r.unidad,num(r.base),r.base_u].map(cell).join(";"))}
   const url=URL.createObjectURL(new Blob(["\ufeff"+L.join("\r\n")],{type:"text/csv;charset=utf-8"}));
   const el=document.createElement("a");el.href=url;el.download=`consumo-cocina_${a}_a_${b}.csv`;document.body.appendChild(el);el.click();el.remove();
   setTimeout(()=>URL.revokeObjectURL(url),5000);
@@ -644,7 +745,7 @@ $("login").addEventListener("submit",async e=>{
   $("l-pass").value="";
   entrarApp(data.session);
 });
-async function salir(){try{await sb.auth.signOut()}catch{}diaRows=[];repRows=[];perfil=null;if(canal){sb.removeChannel(canal);canal=null}pantalla("p-login")}
+async function salir(){try{await sb.auth.signOut()}catch{}diaL=[];diaR=[];repL=[];repR=[];perfil=null;if(canal){sb.removeChannel(canal);canal=null}pantalla("p-login")}
 $("b-salir").addEventListener("click",salir);
 $("a-salir").addEventListener("click",salir);
 $("a-reintentar").addEventListener("click",revisarSesion);
@@ -652,14 +753,20 @@ $("a-reintentar").addEventListener("click",revisarSesion);
 function init(){
   $("f-fecha").value=fechaAuto;
   setRango("hoy",false);
+  nuevaFila();
   const sinConfig=!CFG.supabaseUrl||/TU-PROYECTO/.test(CFG.supabaseUrl)||!CFG.supabaseAnonKey||/PEGA-AQUI/.test(CFG.supabaseAnonKey);
-  if(!window.supabase?.createClient)return aviso("No se pudo cargar la app","Revisa tu conexión a internet y vuelve a abrir la página.",{reintentar:false});
+  if(!window.supabase?.createClient)return aviso("No se pudo cargar la app","Revisa tu conexión a internet y vuelve a abrir la página.");
   if(sinConfig)return aviso("Falta configurar la base de datos","Abre el archivo config.js y pega la Project URL y la anon key de tu proyecto de Supabase (ver LEEME.md).");
   sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true}});
   sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")pantalla("p-login")});
   revisarSesion();
   setInterval(()=>{if(perfil)recargar()},60000);
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&perfil){if(!editing&&$("f-fecha").value===fechaAuto&&fechaAuto<hoy()){fechaAuto=hoy();$("f-fecha").value=fechaAuto}recargar()}});
+  document.addEventListener("visibilitychange",()=>{
+    if(!document.hidden&&perfil){
+      if(!edit&&$("f-fecha").value===fechaAuto&&fechaAuto<hoy()){fechaAuto=hoy();$("f-fecha").value=fechaAuto}
+      recargar();
+    }
+  });
 }
 init();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
